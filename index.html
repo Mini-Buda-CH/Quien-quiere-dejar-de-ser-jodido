@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel del conductor, ¿Quién dejará de ser pobre?</title>
+    <meta
+      name="description"
+      content="Panel del conductor de ¿Quién dejará de ser pobre?, el concurso de fiesta donde todos juegan desde su celular."
+    />
+    <link rel="icon" href="assets/img/firma.png" />
+    <link rel="stylesheet" href="src/comun/base.css" />
+    <link rel="stylesheet" href="src/panel/panel.css" />
+  </head>
+  <body class="panel">
+    <header class="barra">
+      <h1>¿Quién dejará de ser pobre?</h1>
+      <span id="red-estado" class="pill" role="status"></span>
+      <button id="proyector" class="abrir-tablero" title="Abrir la pantalla de público">
+        <svg class="icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="12" rx="2" />
+          <path d="M8 20h8M12 16v4" />
+        </svg>
+        Proyector
+      </button>
+    </header>
+
+    <ul id="avisos" class="errores" role="status"></ul>
+
+    <section id="config">
+      <div class="caja">
+        <h2>1. Preguntas</h2>
+        <div class="fila">
+          <button id="subir" class="primario">Subir hoja de preguntas (.xlsx)</button>
+          <input id="archivo" type="file" accept=".xlsx,.xls" hidden />
+          <button id="plantilla" class="secundario">Descargar plantilla</button>
+        </div>
+        <p id="banco-info"></p>
+        <ul id="banco-errores" class="errores"></ul>
+      </div>
+
+      <div class="caja sala">
+        <div>
+          <h2>2. Jugadores</h2>
+          <p>
+            Escaneen el código o entren a la liga y escriban el código de sala. De 2 a 10 jugadores.
+          </p>
+          <div class="fila">
+            <p class="codigo-sala" id="codigo" aria-label="Código de sala"></p>
+            <button id="nueva-sala" class="secundario">Sala nueva</button>
+          </div>
+          <p><a id="enlace" target="_blank" rel="noopener"></a></p>
+          <ul id="lista-jug" class="lista-jug"></ul>
+          <label class="interruptor">
+            <input id="conductor-juega" type="checkbox" />
+            El conductor juega
+          </label>
+          <p class="nota">Si juegas, entra con tu celular y el panel no te enseña la respuesta.</p>
+        </div>
+        <div id="qr" class="qr" aria-hidden="true"></div>
+      </div>
+
+      <div class="caja">
+        <button id="empezar" class="primario">Empezar partida</button>
+        <p id="config-error" class="aviso" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="juego" hidden>
+      <div class="rejilla">
+        <div class="caja" id="principal"></div>
+        <aside class="caja" id="lateral"></aside>
+      </div>
+      <button id="terminar" class="peligro">Terminar partida</button>
+    </section>
+
+    <img class="firma" src="assets/img/firma.png" alt="Firma del creador" width="48" height="48" />
+
+    <script src="vendor/xlsx.full.min.js"></script>
+    <script src="vendor/peerjs.min.js"></script>
+    <script src="vendor/qrcode.js"></script>
+    <script src="src/nucleo/frases.js"></script>
+    <script src="src/nucleo/preguntas.js"></script>
+    <script src="src/nucleo/juego.js"></script>
+    <script src="src/red/red.js"></script>
+    <script src="src/panel/panel.js"></script>
+  </body>
+</html>

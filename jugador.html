@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e0f2d" />
+    <title>¿Quién dejará de ser pobre?</title>
+    <meta
+      name="description"
+      content="Entra con tu celular a una partida de ¿Quién dejará de ser pobre?"
+    />
+    <link rel="icon" href="assets/img/firma.png" />
+    <link rel="stylesheet" href="src/comun/base.css" />
+    <link rel="stylesheet" href="src/jugador/jugador.css" />
+  </head>
+  <body class="jugador">
+    <header>
+      <span class="marca">¿Quién dejará de ser pobre?</span>
+      <span id="estado" class="pill" role="status">Sin conexión</span>
+    </header>
+    <main>
+      <form id="entrar" class="caja" hidden>
+        <h1>Entra al juego</h1>
+        <label for="sala">Código de sala</label>
+        <input
+          id="sala"
+          maxlength="4"
+          autocomplete="off"
+          autocapitalize="characters"
+          required
+          pattern="[A-Za-z]{4}"
+        />
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" maxlength="20" autocomplete="nickname" required />
+        <button class="primario" type="submit">Entrar</button>
+        <p id="error" class="aviso" role="alert"></p>
+      </form>
+      <div id="vista"></div>
+    </main>
+    <img class="firma" src="assets/img/firma.png" alt="Firma del creador" width="32" height="32" />
+    <script src="vendor/peerjs.min.js"></script>
+    <script src="src/nucleo/preguntas.js"></script>
+    <script src="src/red/red.js"></script>
+    <script src="src/jugador/jugador.js"></script>
+  </body>
+</html>

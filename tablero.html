@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pantalla de público, ¿Quién dejará de ser pobre?</title>
+    <meta
+      name="description"
+      content="Pantalla de público de ¿Quién dejará de ser pobre? para el proyector."
+    />
+    <link rel="icon" href="assets/img/firma.png" />
+    <link rel="stylesheet" href="src/comun/base.css" />
+    <link rel="stylesheet" href="src/tablero/tablero.css" />
+  </head>
+  <body class="tablero">
+    <div id="velo" class="velo" role="button" tabindex="0">
+      <span>Haz clic aquí para activar el sonido y la pantalla completa</span>
+    </div>
+    <main id="vista" aria-live="polite"></main>
+    <img class="firma" src="assets/img/firma.png" alt="Firma del creador" width="48" height="48" />
+    <script src="vendor/qrcode.js"></script>
+    <script src="src/nucleo/preguntas.js"></script>
+    <script src="src/tablero/sonido.js"></script>
+    <script src="src/tablero/tablero.js"></script>
+  </body>
+</html>

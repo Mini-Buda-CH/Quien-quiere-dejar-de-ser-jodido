@@ -1,0 +1,361 @@
+/* Colores de las opciones */
+:root {
+  --fondo-fijada: rgba(253, 162, 32, 0.18);
+  --fondo-bien: rgba(87, 242, 135, 0.18);
+  --fondo-mal: rgba(222, 39, 97, 0.25);
+}
+
+/* Pantalla de público */
+.tablero {
+  height: 100vh;
+  padding: 3vh 3vw;
+  overflow: hidden;
+}
+
+#vista {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:where(.tablero) p {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(18px, 2vh, 28px);
+}
+
+/* Sala */
+.sala {
+  display: grid;
+  grid-template-columns: minmax(220px, 40vh) 1fr;
+  gap: 5vw;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+}
+
+.qr {
+  background: var(--blanco);
+  border-radius: var(--radio-tarjeta);
+  padding: 8px;
+}
+
+.codigo-sala {
+  font: 900 clamp(64px, 16vh, 180px) / 1 var(--titulo);
+  letter-spacing: 0.12em;
+  color: var(--blanco);
+  margin: 0 0 2vh;
+}
+
+.frase-grande {
+  font: 500 clamp(22px, 3.4vh, 44px) / 1.3 var(--texto);
+  color: var(--blanco);
+}
+
+.chips {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.chips li {
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--blurple-tenue);
+  color: var(--blanco);
+  font: 700 clamp(18px, 2.6vh, 32px) / 1.2 var(--titulo);
+}
+
+/* Turno */
+.escena {
+  display: grid;
+  grid-template-columns: minmax(220px, 20vw) 1fr;
+  gap: 3vw;
+  width: 100%;
+  height: 100%;
+}
+
+.piramide {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-rows: repeat(15, 1fr);
+  gap: 0.6vh;
+}
+
+.piramide li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: var(--radio-boton);
+  border: 2px solid var(--borde);
+  font: 900 clamp(14px, 2.4vh, 28px) / 1 var(--titulo);
+  color: var(--niebla);
+}
+
+.piramide .n {
+  min-width: 1.5em;
+  color: var(--blurple-claro);
+}
+
+.piramide li.seguro {
+  color: var(--blanco);
+}
+
+.piramide li.subido {
+  background: var(--blurple-tenue);
+}
+
+.piramide li.actual {
+  background: var(--blurple);
+  border-color: var(--blurple);
+  color: var(--blanco);
+}
+
+.piramide li.actual .n {
+  color: var(--blanco);
+}
+
+.centro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cabecera .etiqueta {
+  font-size: clamp(18px, 3vh, 36px);
+  margin: 0;
+}
+
+.reloj {
+  font-size: clamp(40px, 9vh, 110px);
+  margin: 0;
+}
+
+.pregunta {
+  font: 700 clamp(26px, 5vh, 60px) / 1.2 var(--texto);
+  color: var(--blanco);
+  margin: 0;
+}
+
+.opciones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vh 2vw;
+}
+
+.opcion {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 2.4vh 20px;
+  min-height: 12vh;
+  border-radius: var(--radio-tarjeta);
+  border: 3px solid var(--borde);
+  background: var(--tarjeta);
+  color: var(--blanco);
+  font: 700 clamp(20px, 3.4vh, 42px) / 1.2 var(--texto);
+  transition:
+    background-color 0.25s,
+    border-color 0.25s;
+}
+
+.opcion .letra {
+  font: 900 1.2em / 1 var(--titulo);
+  color: var(--blurple-claro);
+}
+
+.opcion .marca {
+  font: 900 1.4em / 1 var(--titulo);
+}
+
+.opcion.quitada {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+.opcion.fijada {
+  border-color: var(--naranja);
+  background: var(--fondo-fijada);
+}
+
+.opcion.bien {
+  border-color: var(--verde);
+  background: var(--fondo-bien);
+}
+
+.opcion.bien .marca {
+  color: var(--verde);
+}
+
+.opcion.mal {
+  border-color: var(--rojo);
+  background: var(--fondo-mal);
+}
+
+.opcion.mal .marca {
+  color: var(--rojo-claro);
+}
+
+/* Barras del público */
+.barra {
+  grid-column: 1 / 3;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--borde);
+  overflow: hidden;
+}
+
+.barra i {
+  display: block;
+  height: 100%;
+  background: var(--blurple-claro);
+  transform-origin: left;
+  transition: transform 0.5s;
+}
+
+.pct {
+  font: 900 0.9em / 1 var(--titulo);
+  color: var(--niebla);
+}
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding-right: 72px;
+  color: var(--niebla);
+}
+
+.pie strong {
+  font: 900 1.4em / 1 var(--titulo);
+  color: var(--verde);
+}
+
+/* Mensajes */
+.mensaje {
+  text-align: center;
+  max-width: 1200px;
+}
+
+.mensaje.fin .opciones {
+  margin: 3vh 0;
+  text-align: left;
+}
+
+.elementos {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vh 2vw;
+}
+
+.elementos li {
+  padding: 3vh 20px;
+  border-radius: var(--radio-tarjeta);
+  border: 3px solid var(--borde);
+  color: var(--blanco);
+  font: 700 clamp(22px, 4vh, 48px) / 1.2 var(--texto);
+}
+
+/* Aviso grande */
+.aviso-grande {
+  position: fixed;
+  inset: 16vh 3vw auto 26vw;
+  z-index: 5;
+  text-align: center;
+  padding: 1.5vh 4vw;
+  border-radius: var(--radio-panel);
+  background: var(--chrome);
+  border: 3px solid var(--naranja);
+  animation: entra 0.25s ease-out;
+}
+
+.aviso-grande .titular {
+  font-size: clamp(24px, 4.5vh, 56px);
+}
+
+.aviso-grande p:last-child {
+  margin: 0;
+  color: var(--blanco);
+  font-size: clamp(20px, 2.8vh, 36px);
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* Velo para activar el sonido */
+.velo {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--velo);
+  cursor: pointer;
+}
+
+.velo span {
+  font: 900 clamp(22px, 3vw, 40px) / 1.1 var(--titulo);
+  text-transform: uppercase;
+  color: var(--blanco);
+  max-width: 22ch;
+  text-align: center;
+}
+
+/* Firma del creador */
+.firma {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 48px;
+  height: 48px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Pantallas angostas */
+@media (max-width: 860px) {
+  .sala,
+  .escena {
+    grid-template-columns: 1fr;
+  }
+
+  .tablero {
+    height: auto;
+    overflow: auto;
+  }
+}

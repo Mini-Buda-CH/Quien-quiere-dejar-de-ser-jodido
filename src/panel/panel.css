@@ -1,0 +1,302 @@
+/* Panel del conductor */
+.panel {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+:where(.panel) p {
+  text-wrap: pretty;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.barra h1 {
+  text-wrap: balance;
+  font-size: clamp(26px, 4vw, 44px);
+  margin: 0;
+  flex: 1;
+}
+
+.errores {
+  color: var(--naranja);
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.sala {
+  display: grid;
+  grid-template-columns: 1fr minmax(160px, 240px);
+  gap: 24px;
+  align-items: start;
+}
+
+.lista-jug {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  gap: 4px;
+}
+
+.lista-jug li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blanco);
+}
+
+.punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.punto.on {
+  background: var(--verde);
+}
+
+.punto.off {
+  background: var(--rojo);
+}
+
+/* Botón de quitar con tamaño táctil */
+.lista-jug .mini {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.estado-con {
+  font-size: 13px;
+  color: var(--greyple);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+.rejilla .caja {
+  margin: 0;
+}
+
+.turno {
+  font-size: 20px;
+  color: var(--niebla);
+  margin: 0 0 12px;
+}
+
+.turno strong {
+  color: var(--blanco);
+  font-family: var(--titulo);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 28px;
+}
+
+.pregunta {
+  font: 500 clamp(20px, 2.4vw, 28px) / 1.35 var(--texto);
+  color: var(--blanco);
+  margin: 0 0 16px;
+}
+
+.respuesta {
+  font: 900 clamp(26px, 3vw, 40px) / 1.1 var(--titulo);
+  text-transform: uppercase;
+  color: var(--verde);
+  margin: 0 0 16px;
+}
+
+.respuesta span {
+  display: block;
+  font: 700 12px/1 var(--texto);
+  letter-spacing: 0.12em;
+  color: var(--greyple);
+  margin-bottom: 8px;
+}
+
+.acciones button {
+  flex: 1 1 160px;
+  min-height: 64px;
+  font-size: 18px;
+}
+
+/* Botón del proyector con ícono */
+.abrir-tablero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.abrir-tablero .icono {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Pantallas angostas */
+@media (max-width: 860px) {
+  .rejilla,
+  .sala {
+    grid-template-columns: 1fr;
+  }
+  .sala .qr {
+    max-width: 240px;
+  }
+}
+
+/* Interruptor del conductor */
+.interruptor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--blanco);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.interruptor input {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  accent-color: var(--blurple);
+}
+
+/* Avisos de la partida */
+#avisos:empty {
+  display: none;
+}
+
+/* Opciones de la pregunta */
+.opciones-panel {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.opciones-panel li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-boton);
+  color: var(--blanco);
+}
+
+.opciones-panel .letra {
+  font: 900 20px/1 var(--titulo);
+  color: var(--blurple-claro);
+}
+
+.opciones-panel .quitada {
+  color: var(--greyple);
+  text-decoration: line-through;
+}
+
+.opciones-panel .fijada {
+  border-color: var(--naranja);
+}
+
+.opciones-panel .fijada .letra {
+  color: var(--naranja);
+}
+
+.opciones-panel .bien {
+  border-color: var(--verde);
+}
+
+.opciones-panel .bien .letra {
+  color: var(--verde);
+}
+
+.opciones-panel .mal {
+  border-color: var(--rojo);
+}
+
+.opciones-panel .mal .letra {
+  color: var(--rojo-claro);
+}
+
+/* Ayuda del público */
+.publico {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 4px;
+}
+
+.publico li {
+  display: grid;
+  grid-template-columns: 24px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  color: var(--blanco);
+}
+
+.publico .barra {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--hover-claro);
+  overflow: hidden;
+}
+
+.publico .barra span {
+  display: block;
+  height: 100%;
+  background: var(--blurple);
+}
+
+/* Estado de la partida */
+.bote {
+  font-size: 32px;
+  color: var(--verde);
+  margin: 0 0 16px;
+}
+
+.chips.izquierda {
+  justify-content: flex-start;
+  margin: 0 0 16px;
+}
+
+.vivos li {
+  border-color: var(--verde);
+}
+
+.eliminados li {
+  color: var(--greyple);
+  text-decoration: line-through;
+}
+
+.frase {
+  font-style: italic;
+  color: var(--niebla);
+}
+
+/* Firma del creador */
+.firma {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 48px;
+  height: 48px;
+  opacity: 0.6;
+  pointer-events: none;
+}
